@@ -19,6 +19,19 @@ assert.strictEqual(hinted.emotion.label, "angry", "explicit hint wins over detec
 const calm = adaptModelOutput("Calm water");
 assert.strictEqual(calm.emotion.label, "calm", "string input is accepted");
 
+const bogus = adaptModelOutput({ text: "I am angry", emotion: "__proto__" });
+assert.strictEqual(bogus.emotion.label, "neutral", "prototype hint falls back to neutral");
+assert.strictEqual(bogus.emotion.valence, 0);
+
+const ctor = adaptModelOutput({ text: "hello", emotion: "constructor" });
+assert.strictEqual(ctor.emotion.label, "neutral", "constructor hint falls back to neutral");
+
+const missing = adaptModelOutput({ text: "hello", emotion: "does-not-exist" });
+assert.strictEqual(missing.emotion.label, "neutral", "unknown hint falls back to neutral");
+
+assert.strictEqual(globalThis.EMOTIONS, undefined, "no EMOTIONS global leak");
+assert.strictEqual(globalThis.adaptModelOutput, undefined, "no adaptModelOutput global leak");
+
 for (const preset of Object.values(EMOTIONS)) {
   assert.strictEqual(typeof preset.valence, "number");
   assert.strictEqual(typeof preset.arousal, "number");

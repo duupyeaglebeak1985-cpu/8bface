@@ -4,6 +4,10 @@
   "private": true,
   "description": "Cascade Mask holographic avatar demo",
   "scripts": {
-    "test": "node test/adapter.test.js"
+    "test": "node test/adapter.test.js",
+    "test:browser": "node test/browser.smoke.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
   }
 }
