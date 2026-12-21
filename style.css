@@ -1,0 +1,50 @@
+body {
+  margin: 0;
+  background: #05070d;
+  color: #e8c87a;
+  font-family: monospace;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+#face {
+  width: min(600px, 92vw);
+  aspect-ratio: 1 / 1;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 22px rgba(255, 180, 70, 0.18));
+}
+
+#controls {
+  display: grid;
+  gap: 8px;
+  width: min(420px, 90vw);
+}
+
+input[type="text"],
+select,
+button {
+  background: #14100a;
+  color: #e8c87a;
+  border: 1px solid #5c4a1d;
+  padding: 8px;
+  font-family: monospace;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  background: #241a0c;
+}
+
+#status {
+  color: #a08a4f;
+}

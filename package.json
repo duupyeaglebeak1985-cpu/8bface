@@ -1,0 +1,13 @@
+{
+  "name": "8bface",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cascade Mask holographic avatar demo",
+  "scripts": {
+    "test": "node test/adapter.test.js",
+    "test:browser": "node test/browser.smoke.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}
