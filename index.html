@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8bface — Cascade Mask</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<canvas id="face" width="600" height="600"></canvas>
+<section id="controls">
+<label for="speech">Say something</label>
+<input id="speech" type="text" value="I am afraid of the storm" autocomplete="off">
+<button id="speak">Speak</button>
+<label for="emotion">Emotion</label>
+<select id="emotion"></select>
+<label for="intensity">Intensity <span id="intensity-value">85</span></label>
+<input id="intensity" type="range" min="0" max="100" value="85">
+<label><input id="audio" type="checkbox"> Voice audio</label>
+<p id="status">idle · neutral</p>
+</section>
+</main>
+<script src="adapter.js"></script>
+<script src="avatar.js"></script>
+</body>
+</html>
