@@ -1,15 +1,22 @@
 # 8bface
 Face for 8b
 
-## Cascade Mask demo
+## Rook Cascade demo
 
-A floating holographic head built from falling glyphs. Density, not fixed features,
-defines the face, so no identity is bound to the avatar.
+A floating holographic rook head drawn entirely on canvas: black feathers made of
+fine gold light strands, a war-hat silhouette, a riveted chest plate, orange
+emotion eyes that blink, and a sharp beak that opens for speech. Storm-cloud
+background, one gold window glow behind, sparks rising, and gold armor seams that
+pulse with breathing.
 
 Open `index.html` in a browser. Type something and press **Speak** (or Enter).
-The mouth follows a viseme timeline; the face shifts hue, fall speed, turbulence
-and brow tilt with the detected emotion. Use the Emotion menu to force a mood and
-the Intensity slider for theatrical range.
+The beak follows a viseme timeline; emotion reads at a glance — happy eyes bright
+and beak up, sad dim and drooped, afraid eyes wide, wonder starlit, angry brow
+plates down, calm slow breathing. The Intensity slider scales the effect.
+
+Rendering is device-pixel-ratio aware and resizes cleanly. With
+`prefers-reduced-motion: reduce` it renders a still version instead of animating.
+No external assets and no network requests.
 
 Both scripts are IIFEs with no shared globals: `adapter.js` exposes `window.Adapter`,
 `avatar.js` exposes `window.CascadeMask`.
@@ -43,9 +50,11 @@ this event stream, so models can be swapped without changing the renderer.
 
 ```
 npm test               # adapter unit tests, including prototype-hint fallbacks
-npm run test:browser   # loads index.html in headless Chromium: checks the emotion
-                       # menu, non-blank canvas pixels, the CascadeMask API, and
-                       # writes the rendered face to docs/cascade-mask.png
+npm run test:browser   # loads index.html in headless Chromium with both scripts:
+                       # checks the emotion menu, non-blank canvas, the CascadeMask
+                       # API, a reduced-motion still render, and writes proof
+                       # screenshots to docs/rook-front.png, rook-happy.png,
+                       # rook-sad.png and rook-wonder.png
 ```
 
 Browser test setup: `npm i -D playwright && npx playwright install chromium`.

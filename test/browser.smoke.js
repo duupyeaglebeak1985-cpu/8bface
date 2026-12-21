@@ -3,6 +3,21 @@ const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
 
+const docs = path.resolve(__dirname, "..", "docs");
+fs.mkdirSync(docs, { recursive: true });
+
+async function nonBlankPixels(page) {
+  return page.evaluate(() => {
+    const c = document.getElementById("face");
+    const data = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+    let count = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i] > 12 || data[i + 1] > 12 || data[i + 2] > 12) count++;
+    }
+    return count;
+  });
+}
+
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
@@ -18,16 +33,9 @@ const { chromium } = require("playwright");
   assert.strictEqual(optionCount, 9, "emotion menu has auto + 8 presets");
 
   await page.waitForTimeout(400);
-  const nonBlank = await page.evaluate(() => {
-    const c = document.getElementById("face");
-    const data = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
-    let count = 0;
-    for (let i = 0; i < data.length; i += 4) {
-      if (data[i] > 12 || data[i + 1] > 12 || data[i + 2] > 12) count++;
-    }
-    return count;
-  });
+  const nonBlank = await nonBlankPixels(page);
   assert.ok(nonBlank > 1000, "canvas has rendered pixels, got " + nonBlank);
+  await page.locator("#face").screenshot({ path: path.join(docs, "rook-front.png") });
 
   const api = await page.evaluate(() => {
     const result = {};
@@ -48,11 +56,18 @@ const { chromium } = require("playwright");
   assert.ok(api.stopStatus.includes("idle"), "stop returns to idle");
   assert.ok(api.audioDefaultOff, "voice audio is off by default");
 
-  await page.evaluate(() => window.CascadeMask.setEmotion("wonder"));
-  await page.waitForTimeout(600);
-  const shot = path.resolve(__dirname, "..", "docs", "cascade-mask.png");
-  fs.mkdirSync(path.dirname(shot), { recursive: true });
-  await page.locator("#face").screenshot({ path: shot });
+  for (const label of ["happy", "sad", "wonder"]) {
+    await page.evaluate((l) => window.CascadeMask.setEmotion(l), label);
+    await page.waitForTimeout(500);
+    await page.locator("#face").screenshot({ path: path.join(docs, `rook-${label}.png`) });
+  }
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await page.waitForFunction(() => window.CascadeMask);
+  await page.waitForTimeout(300);
+  const stillPixels = await nonBlankPixels(page);
+  assert.ok(stillPixels > 1000, "reduced-motion still render is non-blank, got " + stillPixels);
 
   assert.deepStrictEqual(errors, [], "no page errors: " + errors.join("; "));
   await browser.close();
@@ -61,8 +76,9 @@ const { chromium } = require("playwright");
       optionCount +
       " nonBlankPixels=" +
       nonBlank +
-      " screenshot=" +
-      shot
+      " stillPixels=" +
+      stillPixels +
+      " screenshots=rook-front,rook-happy,rook-sad,rook-wonder"
   );
 })().catch((error) => {
   console.error(error);
